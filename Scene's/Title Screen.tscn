@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c307x4f7bjvv5"]
 
-[ext_resource type="Script" uid="uid://c8dgw3cckj534" path="res://Scene's/title_screen.gd" id="1_smcq2"]
+[ext_resource type="Script" uid="uid://c8dgw3cckj534" path="res://title_screen.gd" id="1_smcq2"]
 
 [node name="TitleScreen" type="Control" unique_id=755617953]
 layout_mode = 3

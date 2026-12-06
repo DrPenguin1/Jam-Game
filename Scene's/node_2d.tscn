@@ -10,14 +10,8 @@ size = Vector2(1155.5, 20)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_rfgqy"]
 gradient = SubResource("Gradient_v5nin")
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lqke8"]
-
 [node name="Node2D" type="Node2D" unique_id=788172701]
 
-<<<<<<< HEAD
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1231153791]
-replication_config = SubResource("SceneReplicationConfig_lqke8")
-=======
 [node name="Character" parent="." unique_id=842049769 instance=ExtResource("1_v5nin")]
 position = Vector2(546, 102)
 
@@ -31,4 +25,3 @@ shape = SubResource("RectangleShape2D_xhbev")
 position = Vector2(574, 626)
 scale = Vector2(18.312502, 1)
 texture = SubResource("GradientTexture2D_rfgqy")
->>>>>>> 0822eb9 (added basic start screen and player movement)
