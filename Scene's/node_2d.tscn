@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://btynd15hfwaqf"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lqke8"]
+
 [node name="Node2D" type="Node2D" unique_id=788172701]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1231153791]
+replication_config = SubResource("SceneReplicationConfig_lqke8")
