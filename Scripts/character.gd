@@ -8,7 +8,7 @@ const DECELERATION = 800.0
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 var coyote_timer = 0.0
-const COYOTE_TIME_THRESHOLD = 0.1
+const COYOTE_TIME_THRESHOLD = 0.25
 
 var jump_buffer_timer = 0.0
 const JUMP_BUFFER_TIME_THRESHOLD = 0.1
