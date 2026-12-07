@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bnbqc5kgcex2x" path="res://Art/icon.svg" id="1_giujc"]
 [ext_resource type="Script" uid="uid://bwbpeny042sub" path="res://Scripts/character.gd" id="1_k82ba"]
+[ext_resource type="Script" uid="uid://f81136njqmvp" path="res://Scripts/Player_Camera.gd" id="3_jnge5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rfgqy"]
 size = Vector2(120, 121)
@@ -14,3 +15,7 @@ texture = ExtResource("1_giujc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1143668495]
 shape = SubResource("RectangleShape2D_rfgqy")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=235430336 node_paths=PackedStringArray("player")]
+script = ExtResource("3_jnge5")
+player = NodePath("..")

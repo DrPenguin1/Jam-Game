@@ -1,25 +1,46 @@
 extends CharacterBody2D
 
+const SPEED = 500
+const JUMP_VELOCITY = -600.0
+const ACCELERATION = 600.0
+const DECELERATION = 800.0
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
+var coyote_timer = 0.0
+const COYOTE_TIME_THRESHOLD = 0.1
+
+var jump_buffer_timer = 0.0
+const JUMP_BUFFER_TIME_THRESHOLD = 0.1
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	# gravity
 	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
+		velocity.y += gravity * delta
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+		coyote_timer = COYOTE_TIME_THRESHOLD
+	# timer updates
+	if coyote_timer > 0:
+		coyote_timer -= delta
+	if jump_buffer_timer > 0:
+		jump_buffer_timer -= delta
+	# jump input
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = JUMP_BUFFER_TIME_THRESHOLD
+		
+	if jump_buffer_timer > 0:
+		if is_on_floor() or coyote_timer > 0:
+			velocity.y = JUMP_VELOCITY
+			jump_buffer_timer = 0
+			coyote_timer = 0
+	# horizontal input
+	var direction = Input.get_axis("move_left", "move_right")
+	# acceleration/deceleration
+	if direction:
+		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * 2.0 * delta)
+		if $Sprite2D:
+			$Sprite2D.flip_h = (direction < 0)
+	else:
+		velocity.x = move_toward(velocity.x, 0, DECELERATION * 2.0 * delta)
+			
 	move_and_slide()
