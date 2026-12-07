@@ -4,6 +4,7 @@ const SPEED = 500
 const JUMP_VELOCITY = -600.0
 const ACCELERATION = 600.0
 const DECELERATION = 800.0
+const MAX_AIR_JUMPS = 1
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
@@ -12,6 +13,8 @@ const COYOTE_TIME_THRESHOLD = 0.25
 
 var jump_buffer_timer = 0.0
 const JUMP_BUFFER_TIME_THRESHOLD = 0.1
+
+var available_air_jumps = MAX_AIR_JUMPS
 
 func _physics_process(delta: float) -> void:
 	# gravity
@@ -33,6 +36,14 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 			jump_buffer_timer = 0
 			coyote_timer = 0
+		elif available_air_jumps > 0: 
+			velocity.y = JUMP_VELOCITY
+			available_air_jumps -= 1
+			
+	# replenishes jumps when touching floor
+	if is_on_floor():
+		available_air_jumps = MAX_AIR_JUMPS
+		
 	# horizontal input
 	var direction = Input.get_axis("move_left", "move_right")
 	# acceleration/deceleration
