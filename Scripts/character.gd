@@ -55,3 +55,14 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, DECELERATION * 2.0 * delta)
 			
 	move_and_slide()
+	
+	#Gravity Changer
+	if Input.is_action_just_pressed("flip_gravity") and is_on_floor():
+		if gravity > 0:
+			gravity *= -1
+			up_direction = Vector2.DOWN
+			velocity.y += gravity * delta
+		else:
+			gravity *= -1
+			up_direction = Vector2.UP
+			velocity.y += gravity * delta

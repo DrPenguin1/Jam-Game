@@ -13,7 +13,7 @@ gradient = SubResource("Gradient_v5nin")
 [node name="Node2D" type="Node2D" unique_id=788172701]
 
 [node name="Character" parent="." unique_id=842049769 instance=ExtResource("1_v5nin")]
-position = Vector2(546, 102)
+position = Vector2(577, 85)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1339152105]
 
@@ -22,6 +22,28 @@ position = Vector2(578.25, 603)
 shape = SubResource("RectangleShape2D_xhbev")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=918988325]
-position = Vector2(574, 626)
+position = Vector2(572, 623)
+scale = Vector2(18.312502, 1)
+texture = SubResource("GradientTexture2D_rfgqy")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/Sprite2D" unique_id=1719029840]
+position = Vector2(570, 625)
+scale = Vector2(18.312502, 1)
+texture = SubResource("GradientTexture2D_rfgqy")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1081243409]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=294380565]
+position = Vector2(581, -10)
+shape = SubResource("RectangleShape2D_xhbev")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=498677826]
+position = Vector2(586.99994, -33)
+rotation = 3.1415927
+scale = Vector2(18.312502, 1)
+texture = SubResource("GradientTexture2D_rfgqy")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2/Sprite2D" unique_id=1588197664]
+position = Vector2(570, 625)
 scale = Vector2(18.312502, 1)
 texture = SubResource("GradientTexture2D_rfgqy")
