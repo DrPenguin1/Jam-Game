@@ -66,6 +66,3 @@ func _process(_delta):
 		_animated_sprite.play("run")
 	else:
 		_animated_sprite.stop()
-		
-	if not is_on_floor():
-		_animated_sprite.play("jump_animation")
