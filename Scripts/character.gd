@@ -68,6 +68,7 @@ func _physics_process(delta: float) -> void:
 			jump_gravity *= -1
 			up_direction = Vector2.DOWN
 			velocity.y += gravity * delta
+			await get_tree().create_timer(0.05).timeout
 			available_gravity_switches -= 1
 		#if gravity is -1500
 		else:
@@ -75,4 +76,5 @@ func _physics_process(delta: float) -> void:
 			jump_gravity *= -1
 			up_direction = Vector2.UP
 			velocity.y += gravity * delta
+			await get_tree().create_timer(0.05).timeout
 			available_gravity_switches -= 1
