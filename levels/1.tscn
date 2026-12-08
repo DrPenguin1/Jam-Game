@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ddyy0m1kxach0"]
 
-[ext_resource type="PackedScene" uid="uid://ta8bnngf1obp" path="res://Scene's/Character.tscn" id="1_v5nin"]
+[ext_resource type="PackedScene" uid="uid://ta8bnngf1obp" path="res://Scene's/Character.tscn" id="1_s3oku"]
+[ext_resource type="PackedScene" uid="uid://h6gefmogmgca" path="res://Scene's/Finish Flag.tscn" id="2_a47pm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhbev"]
 size = Vector2(1155.5, 20)
@@ -12,8 +13,8 @@ gradient = SubResource("Gradient_v5nin")
 
 [node name="Node2D" type="Node2D" unique_id=788172701]
 
-[node name="Character" parent="." unique_id=842049769 instance=ExtResource("1_v5nin")]
-position = Vector2(577, 85)
+[node name="Character" parent="." unique_id=842049769 instance=ExtResource("1_s3oku")]
+position = Vector2(576, 85)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1339152105]
 
@@ -47,3 +48,6 @@ texture = SubResource("GradientTexture2D_rfgqy")
 position = Vector2(570, 625)
 scale = Vector2(18.312502, 1)
 texture = SubResource("GradientTexture2D_rfgqy")
+
+[node name="FinishFlag" parent="." unique_id=1793950180 instance=ExtResource("2_a47pm")]
+position = Vector2(957, 408)
