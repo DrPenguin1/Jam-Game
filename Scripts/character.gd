@@ -49,9 +49,18 @@ func _physics_process(delta: float) -> void:
 	# acceleration/deceleration
 	if direction:
 		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * 2.0 * delta)
-		if $Sprite2D:
-			$Sprite2D.flip_h = (direction < 0)
+		if $AnimatedSprite2D:
+			$AnimatedSprite2D.flip_h = (direction < 0)
 	else:
 		velocity.x = move_toward(velocity.x, 0, DECELERATION * 2.0 * delta)
 			
 	move_and_slide()
+	
+
+@onready var _animated_sprite = $AnimatedSprite2D
+
+func _process(_delta):
+	if Input.is_action_pressed("ui_right"):
+		_animated_sprite.play("run")
+	else:
+		_animated_sprite.stop()
