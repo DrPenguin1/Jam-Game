@@ -1,3 +1,26 @@
 [gd_scene format=3 uid="uid://ctgj7rrym7kmf"]
 
+[ext_resource type="PackedScene" uid="uid://ta8bnngf1obp" path="res://Scene's/Character.tscn" id="1_v1reh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yujqa"]
+size = Vector2(1151, 73)
+
+[sub_resource type="Gradient" id="Gradient_tlvj4"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b2qx6"]
+gradient = SubResource("Gradient_tlvj4")
+
 [node name="2" type="Node2D" unique_id=1983815831]
+
+[node name="Character" parent="." unique_id=842049769 instance=ExtResource("1_v1reh")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2014244699]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1847086673]
+position = Vector2(1.5, 359.5)
+shape = SubResource("RectangleShape2D_yujqa")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1647290056]
+position = Vector2(0.5, 360.5)
+scale = Vector2(18.015625, 1.109375)
+texture = SubResource("GradientTexture2D_b2qx6")

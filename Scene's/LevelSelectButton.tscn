@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b1g35ucdtjetg"]
+
+[ext_resource type="Script" uid="uid://c26ko3qtd0c7a" path="res://Scripts/level_select_button.gd" id="1_2lqly"]
+
+[node name="LevelSelectButton" type="Button" unique_id=1249911456]
+custom_minimum_size = Vector2(150, 150)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 90
+script = ExtResource("1_2lqly")

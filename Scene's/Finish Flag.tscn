@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://h6gefmogmgca"]
 
 [ext_resource type="Texture2D" uid="uid://bpsb6ms7vnc50" path="res://Art/TempFinishFlag.png" id="1_n46ry"]
-[ext_resource type="Script" uid="uid://bsduymdtdj3yh" path="res://Scene's/finishscript.gd" id="2_b8eoi"]
+[ext_resource type="Script" uid="uid://bsduymdtdj3yh" path="res://Scripts/finishscript.gd" id="2_b8eoi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jsssl"]
 size = Vector2(1618.5, 2049)
@@ -20,3 +20,5 @@ scale = Vector2(0.5, 0.5)
 position = Vector2(67.375, -23.75)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_jsssl")
+
+[connection signal="body_entered" from="Sprite2D/Area2D" to="Sprite2D" method="_on_area_2d_body_entered"]
