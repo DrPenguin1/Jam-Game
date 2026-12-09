@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c7wcrw2ml26hp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jsssl"]
+size = Vector2(40, 40)
+
+[node name="Crate" type="RigidBody2D" unique_id=468099580 groups=["pushable"]]
+lock_rotation = true
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=782268141]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.3815776, 0.16898522, 7.219613e-08, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1266912391]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_jsssl")

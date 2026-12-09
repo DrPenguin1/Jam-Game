@@ -6,6 +6,8 @@ const ACCELERATION = 600.0
 const DECELERATION = 800.0
 const MAX_AIR_JUMPS = 1
 const GRAV_SWITCHES = 1
+const PUSH_FORCE = 200
+const MAX_VELOCITY_OF_PUSHABLE_OBJECT = 150
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var jump_gravity = JUMP_VELOCITY
@@ -78,3 +80,10 @@ func _physics_process(delta: float) -> void:
 			velocity.y += gravity * delta
 			await get_tree().create_timer(0.05).timeout
 			available_gravity_switches -= 1
+			
+	#Handles pushing boxes
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collision_pushable = collision.get_collider()
+		if collision_pushable.is_in_group("pushable") and abs(collision_pushable.get_linear_velocity().x) < MAX_VELOCITY_OF_PUSHABLE_OBJECT:
+			collision_pushable.apply_central_impulse(collision.get_normal() * -PUSH_FORCE)
