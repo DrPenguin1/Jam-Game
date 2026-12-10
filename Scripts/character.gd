@@ -78,3 +78,4 @@ func _physics_process(delta: float) -> void:
 			velocity.y += gravity * delta
 			await get_tree().create_timer(0.05).timeout
 			available_gravity_switches -= 1
+			

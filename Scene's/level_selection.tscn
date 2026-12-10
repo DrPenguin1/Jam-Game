@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://d0872rqais47k"]
+
+[ext_resource type="PackedScene" uid="uid://b1g35ucdtjetg" path="res://Scene's/LevelSelectButton.tscn" id="1_qys4h"]
+
+[node name="Level Selection" type="Node2D" unique_id=591455658]
+
+[node name="Label" type="Label" parent="." unique_id=1229743895]
+offset_top = 2.0
+offset_right = 1151.0
+offset_bottom = 221.0
+theme_override_font_sizes/font_size = 160
+text = "LEVEL SELECT"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1371271794]
+offset_left = 1.0
+offset_top = 216.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer" unique_id=1976413694]
+layout_mode = 2
+columns = 3
+
+[node name="LevelSelectButton" parent="CenterContainer/GridContainer" unique_id=1249911456 instance=ExtResource("1_qys4h")]
+layout_mode = 2
+
+[node name="LevelSelectButton2" parent="CenterContainer/GridContainer" unique_id=1188562489 instance=ExtResource("1_qys4h")]
+layout_mode = 2
+
+[node name="LevelSelectButton3" parent="CenterContainer/GridContainer" unique_id=533721298 instance=ExtResource("1_qys4h")]
+layout_mode = 2

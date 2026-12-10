@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dfx4pgx2ly7gf"]
+
+[ext_resource type="Script" uid="uid://fioyhinuq850" path="res://Scripts/pause_menu.gd" id="1_hs1r0"]
+[ext_resource type="Shader" uid="uid://mq1be6ecrn5d" path="res://Scene's/pause_menu.gdshader" id="2_w3ss1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsssl"]
+shader = ExtResource("2_w3ss1")
+shader_parameter/amount = 1.10000005225
+
+[node name="PauseMenu" type="Control" unique_id=1593012311]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hs1r0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1318923739]
+material = SubResource("ShaderMaterial_jsssl")
+layout_mode = 0
+offset_left = -7333.0
+offset_top = -3972.0
+offset_right = 8655.0
+offset_bottom = 4893.0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1614276863]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1399349189]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="MarginContainer/VBoxContainer" unique_id=243112410]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Resume"
+
+[node name="Level Selection" type="Button" parent="MarginContainer/VBoxContainer" unique_id=838729765]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Level Select"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2057308171]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Level Selection" to="." method="_on_level_selection_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
