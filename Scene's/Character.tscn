@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bnbqc5kgcex2x" path="res://Art/icon.svg" id="1_giujc"]
 [ext_resource type="Script" uid="uid://bwbpeny042sub" path="res://Scripts/character.gd" id="1_k82ba"]
 [ext_resource type="Script" uid="uid://f81136njqmvp" path="res://Scripts/Player_Camera.gd" id="3_jnge5"]
+[ext_resource type="PackedScene" uid="uid://dfx4pgx2ly7gf" path="res://Scene's/pause_menu.tscn" id="4_axmjo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rfgqy"]
 size = Vector2(120, 121)
@@ -19,3 +20,12 @@ shape = SubResource("RectangleShape2D_rfgqy")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=235430336 node_paths=PackedStringArray("player")]
 script = ExtResource("3_jnge5")
 player = NodePath("..")
+
+[node name="PauseMenu" parent="Camera2D" unique_id=1593012311 instance=ExtResource("4_axmjo")]
+visible = false
+z_index = 6
+custom_minimum_size = Vector2(10, 0)
+offset_left = -117.0
+offset_top = -99.0
+offset_right = 116.0
+offset_bottom = 98.0
