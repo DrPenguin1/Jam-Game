@@ -1,25 +1,24 @@
 [gd_scene format=3 uid="uid://bjavpapeuc1qs"]
 
 [ext_resource type="Script" uid="uid://x7h1o370w3dt" path="res://Scripts/RespawnCode.gd" id="1_gm77c"]
-[ext_resource type="Texture2D" uid="uid://d3tr0epwm77wf" path="res://Art/RiftSprite.png" id="1_pob8a"]
+[ext_resource type="Texture2D" uid="uid://chjn4khdgnwhm" path="res://Art/Rift2.png" id="1_pob8a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pob8a"]
-size = Vector2(1280.0002, 1413.3335)
+size = Vector2(1033.3335, 933.33344)
 
 [node name="DeathPlane" type="Node2D" unique_id=50329197]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1517606440]
 position = Vector2(1.5258789e-05, 0)
-scale = Vector2(5, 5)
+scale = Vector2(10, 10)
 texture = ExtResource("1_pob8a")
 script = ExtResource("1_gm77c")
-metadata/_edit_group_ = true
 
 [node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=1238289567]
 scale = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1079593971]
-position = Vector2(-2.3841858e-06, 0)
+position = Vector2(0.9999943, 2)
 scale = Vector2(0.059999987, 0.059999987)
 shape = SubResource("RectangleShape2D_pob8a")
 

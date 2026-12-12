@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cfnwl77rfn8r2"]
+
+[ext_resource type="Script" uid="uid://by7wq3x0tripg" path="res://ButtonLogic.gd" id="1_pefik"]
+[ext_resource type="Texture2D" uid="uid://b8f3locmm1n4f" path="res://Art/Button_Pressed.png" id="2_dsoj6"]
+[ext_resource type="Texture2D" uid="uid://b38u8tn68v3hi" path="res://Art/Button.png" id="3_nmx4l"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ceh24"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dsoj6")
+}],
+"loop": 1,
+"name": &"Pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_nmx4l")
+}],
+"loop": 1,
+"name": &"Unpressed",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u24tw"]
+size = Vector2(32, 12)
+
+[node name="Button" type="Area2D" unique_id=1825164491]
+script = ExtResource("1_pefik")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=102052227]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ceh24")
+animation = &"Unpressed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1305751012]
+position = Vector2(0, -6)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_u24tw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

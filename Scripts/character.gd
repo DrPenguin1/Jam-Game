@@ -30,10 +30,10 @@ func _ready() -> void:
 	match index:
 		1:
 			MAX_AIR_JUMPS = 1
-			GRAV_SWITCHES = 0
+			GRAV_SWITCHES = 1
 		2:
 			MAX_AIR_JUMPS = 1
-			GRAV_SWITCHES = 1
+			GRAV_SWITCHES = 0
 			
 func _physics_process(delta: float) -> void:
 	# gravity
