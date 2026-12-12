@@ -106,6 +106,16 @@ metadata/_edit_group_ = true
 [node name="DeathPlane" parent="." unique_id=50329197 instance=ExtResource("1_a47pm")]
 position = Vector2(943, 469)
 
+[node name="fall death" parent="." unique_id=758106375 instance=ExtResource("1_a47pm")]
+visible = false
+position = Vector2(738, 1489)
+scale = Vector2(100, 1)
+
+[node name="fall death2" parent="." unique_id=1094027489 instance=ExtResource("1_a47pm")]
+visible = false
+position = Vector2(403.99994, -2766)
+scale = Vector2(100, 1)
+
 [node name="FinishFlag" parent="." unique_id=1793950180 instance=ExtResource("2_a47pm")]
 position = Vector2(1891, 530)
 

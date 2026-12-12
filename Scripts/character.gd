@@ -4,8 +4,10 @@ const SPEED = 600
 const JUMP_VELOCITY = -700.0
 const ACCELERATION = 600.0
 const DECELERATION = 800.0
-const MAX_AIR_JUMPS = 1
-const GRAV_SWITCHES = 1
+var MAX_AIR_JUMPS = 1
+var GRAV_SWITCHES = 1
+
+@export var level_index: int = 1
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var jump_gravity = JUMP_VELOCITY
@@ -15,10 +17,24 @@ const COYOTE_TIME_THRESHOLD = 0.25
 
 var jump_buffer_timer = 0.0
 const JUMP_BUFFER_TIME_THRESHOLD = 0.1
-
 var available_air_jumps = MAX_AIR_JUMPS
 var available_gravity_switches = GRAV_SWITCHES
 
+func _ready() -> void:
+	var level = get_tree().current_scene
+	var file = level.scene_file_path         
+	var fname = file.get_file().get_basename()
+	var index := int(fname.replace("Level", ""))
+	print("file = ", file, "  idx = ", index)
+
+	match index:
+		1:
+			MAX_AIR_JUMPS = 1
+			GRAV_SWITCHES = 0
+		2:
+			MAX_AIR_JUMPS = 1
+			GRAV_SWITCHES = 1
+			
 func _physics_process(delta: float) -> void:
 	# gravity
 	if not is_on_floor():
@@ -60,7 +76,10 @@ func _physics_process(delta: float) -> void:
 			
 	move_and_slide()
 	
-	#Gravity Changer
+	# Level detector and power and stuff
+	
+		
+	# Gravity Changer
 	if Input.is_action_just_pressed("flip_gravity") and available_gravity_switches > 0:
 		#if gravity is 1500 (default)
 		if gravity > 0:
@@ -70,7 +89,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y += gravity * delta
 			await get_tree().create_timer(0.05).timeout
 			available_gravity_switches -= 1
-		#if gravity is -1500
+		# if gravity is -1500
 		else:
 			gravity *= -1
 			jump_gravity *= -1
