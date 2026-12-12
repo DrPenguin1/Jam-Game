@@ -13,7 +13,7 @@ func _physics_process(delta: float) -> void:
 	var target := player.global_position + Vector2(lead, 0.0)
 	global_position = global_position.lerp(target, 1.0 - exp(-smooth_speed * delta))
 
-func _process(delta):
+func _process(_delta):
 	if Input.is_action_just_pressed("pause"):
 		pauseMenu()
 		
