@@ -1,23 +1,28 @@
 [gd_scene format=3 uid="uid://ta8bnngf1obp"]
 
-[ext_resource type="Texture2D" uid="uid://bnbqc5kgcex2x" path="res://Art/icon.svg" id="1_giujc"]
 [ext_resource type="Script" uid="uid://bwbpeny042sub" path="res://Scripts/character.gd" id="1_k82ba"]
+[ext_resource type="Texture2D" uid="uid://c7r08pv4l4fyx" path="res://Art/game_sprite_right_side_standing.png" id="2_axmjo"]
 [ext_resource type="Script" uid="uid://f81136njqmvp" path="res://Scripts/Player_Camera.gd" id="3_jnge5"]
 [ext_resource type="PackedScene" uid="uid://dfx4pgx2ly7gf" path="res://Scene's/pause_menu.tscn" id="4_axmjo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rfgqy"]
-size = Vector2(120, 121)
+size = Vector2(16.5, 86)
 
 [node name="Character" type="CharacterBody2D" unique_id=842049769 groups=["player"]]
 script = ExtResource("1_k82ba")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=435421774]
-texture = ExtResource("1_giujc")
+position = Vector2(0, 7)
+texture = ExtResource("2_axmjo")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1143668495]
+position = Vector2(-1.5, 6)
 shape = SubResource("RectangleShape2D_rfgqy")
+metadata/_edit_group_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=235430336 node_paths=PackedStringArray("player")]
+zoom = Vector2(1.5, 1.5)
 script = ExtResource("3_jnge5")
 player = NodePath("..")
 

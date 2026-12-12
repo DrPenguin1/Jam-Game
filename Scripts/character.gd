@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-const SPEED = 600
-const JUMP_VELOCITY = -700.0
+const SPEED = 400
+const JUMP_VELOCITY = -550.0
 const ACCELERATION = 600.0
 const DECELERATION = 800.0
 var MAX_AIR_JUMPS = 1
