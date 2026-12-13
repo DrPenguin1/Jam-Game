@@ -8,6 +8,9 @@ var MAX_AIR_JUMPS = 1
 var GRAV_SWITCHES = 1
 
 @export var level_index: int = 1
+@onready var sfx_jump: AudioStreamPlayer = $sfx_jump
+
+
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var jump_gravity = JUMP_VELOCITY
@@ -49,6 +52,8 @@ func _physics_process(delta: float) -> void:
 	# jump input
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer = JUMP_BUFFER_TIME_THRESHOLD
+		if is_on_floor():
+			sfx_jump.play()
 		
 	if jump_buffer_timer > 0:
 		if is_on_floor() or coyote_timer > 0:

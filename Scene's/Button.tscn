@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cfnwl77rfn8r2"]
 
-[ext_resource type="Script" uid="uid://by7wq3x0tripg" path="res://ButtonLogic.gd" id="1_pefik"]
+[ext_resource type="Script" uid="uid://by7wq3x0tripg" path="res://Scripts/ButtonLogic.gd" id="1_pefik"]
 [ext_resource type="Texture2D" uid="uid://b8f3locmm1n4f" path="res://Art/Button_Pressed.png" id="2_dsoj6"]
 [ext_resource type="Texture2D" uid="uid://b38u8tn68v3hi" path="res://Art/Button.png" id="3_nmx4l"]
 

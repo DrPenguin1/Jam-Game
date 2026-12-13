@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c7r08pv4l4fyx" path="res://Art/game_sprite_right_side_standing.png" id="2_axmjo"]
 [ext_resource type="Script" uid="uid://f81136njqmvp" path="res://Scripts/Player_Camera.gd" id="3_jnge5"]
 [ext_resource type="PackedScene" uid="uid://dfx4pgx2ly7gf" path="res://Scene's/pause_menu.tscn" id="4_axmjo"]
+[ext_resource type="AudioStream" uid="uid://bg3frp03agiuf" path="res://Sounds/JDSherbert - Pixel Game Essentials SFX Pack - Jump 2.mp3" id="5_hexmh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rfgqy"]
 size = Vector2(16.5, 93)
@@ -34,3 +35,7 @@ offset_left = -117.0
 offset_top = -99.0
 offset_right = 116.0
 offset_bottom = 98.0
+
+[node name="sfx_jump" type="AudioStreamPlayer" parent="." unique_id=2012630624]
+stream = ExtResource("5_hexmh")
+volume_db = -16.52
